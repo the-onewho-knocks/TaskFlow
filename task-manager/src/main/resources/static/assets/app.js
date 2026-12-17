@@ -282,14 +282,14 @@ function render() {
     button.setAttribute('aria-pressed', String(button.dataset.view === view));
   }
 
-  $('#account-name').textContent = session?.username ?? 'Demo workspace';
-  $('#account-detail').textContent = session?.email ?? (demoStorageAvailable ? 'Saved in this browser' : 'Temporary demo');
+  $('#account-name').textContent = session?.username ?? 'Guest workspace';
+  $('#account-detail').textContent = session?.email ?? (demoStorageAvailable ? 'Saved in this browser' : 'Temporary guest session');
   $('#avatar').textContent = (session?.username ?? 'D').charAt(0).toUpperCase();
   accountAction.lastElementChild.textContent = session ? 'Sign out' : 'Sign in';
   drawIcon(accountAction.firstElementChild, session ? 'logOut' : 'logIn');
   $('#workspace-mode').textContent = session ? 'Connected workspace' : demoStorageAvailable
-    ? 'Demo mode · changes stay in this browser'
-    : 'Demo mode · changes stay on this page';
+    ? 'Guest mode · changes stay in this browser'
+    : 'Guest mode · changes stay on this page';
   for (const button of $$('[data-new-task]')) button.disabled = loading;
 
   const query = search.value.trim().toLocaleLowerCase();

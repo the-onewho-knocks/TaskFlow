@@ -1,7 +1,7 @@
 package com.taskmanager.security;
 
 import org.springframework.beans.factory.annotation.Value;
-import org.springframework.data.redis.core.RedisTemplate;
+import org.springframework.data.redis.core.StringRedisTemplate;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Component;
 
@@ -16,11 +16,11 @@ import java.util.HexFormat;
 @Component
 public class TokenRevocations {
     private final JdbcTemplate database;
-    private final RedisTemplate<String, String> redis;
+    private final StringRedisTemplate redis;
     private final String redisPrefix;
     private final boolean usePostgres;
 
-    public TokenRevocations(JdbcTemplate database, RedisTemplate<String, String> redis,
+    public TokenRevocations(JdbcTemplate database, StringRedisTemplate redis,
                             @Value("${app.jwt.redis-prefix}") String redisPrefix,
                             @Value("${app.jwt.revocations:redis}") String storage) {
         this.database = database;

@@ -94,7 +94,7 @@ export function createPracticeView({ request, notify, readStorage, writeStorage 
       scrollToRecent = true;
       $('#practice-mode').textContent = token
         ? 'Practice progress saved to your account'
-        : 'Demo mode · Practice progress saved in this browser';
+        : 'Guest mode · Practice progress saved in this browser';
       renderProgress();
       void load();
     }
@@ -304,7 +304,7 @@ export function createPracticeView({ request, notify, readStorage, writeStorage 
         delete progress[problem.id];
       }
       if (!token && !writeStorage(localStorage, storageKey, progress)) {
-        $('#practice-mode').textContent = 'Demo mode · Practice progress saved for this page only';
+        $('#practice-mode').textContent = 'Guest mode · Practice progress saved for this page only';
       }
       selectedDay = nextSolved ? localDay(new Date(timestamp)) : localDay(new Date());
       renderProgress();

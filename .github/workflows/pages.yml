@@ -3,7 +3,7 @@ name: Deploy Daymark frontend
 on:
   workflow_dispatch:
   push:
-    branches: [main]
+    branches: [main, "codex/free-deployment"]
     paths:
       - "task-manager/src/main/resources/static/**"
       - ".github/workflows/pages.yml"

@@ -249,11 +249,11 @@ This project is released under the [MIT License](LICENSE).
 
 ## Daymark web app
 
-Daymark is a Spring Boot task workspace with a list, a status board, search, and task editing. The welcome page opens in demo mode with sample tasks saved in your browser. Sign in or create an account to work with the server’s shared task list.
+Daymark is a Spring Boot task workspace with a list, a status board, search, and task editing. The welcome page opens in guest mode with sample tasks saved in your browser. Sign in or create an account to work with the server’s shared task list.
 
 In board view, drag a card by its grip or use its **Move to** menu to change its status. Select **Undo** in the confirmation to restore its previous status.
 
-Open **Practice** for 54 problems grouped by coding and maths patterns. Each title opens the original problem. Check a problem after solving it to record one completion on your 365-day activity graph. Sign in to keep practice progress in your account. Demo progress stays in your browser. [LeetCode](https://leetcode.com/studyplan/leetcode-75/) · [Codeforces](https://codeforces.com/problemset) · [Project Euler](https://projecteuler.net/archives)
+Open **Practice** for 54 problems grouped by coding and maths patterns. Each title opens the original problem. Check a problem after solving it to record one completion on your 365-day activity graph. Sign in to keep practice progress in your account. Guest progress stays in your browser. [LeetCode](https://leetcode.com/studyplan/leetcode-75/) · [Codeforces](https://codeforces.com/problemset) · [Project Euler](https://projecteuler.net/archives)
 
 ## Run the application
 
