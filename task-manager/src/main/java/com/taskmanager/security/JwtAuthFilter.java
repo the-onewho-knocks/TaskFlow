@@ -5,9 +5,7 @@ import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.*;
 import lombok.RequiredArgsConstructor;
-import org.springframework.beans.factory.annotation.Value;
 import org.springframework.dao.DataAccessException;
-import org.springframework.data.redis.core.RedisTemplate;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.core.userdetails.UserDetails;
@@ -24,10 +22,7 @@ public class JwtAuthFilter extends OncePerRequestFilter {
 
     private final JwtUtil jwtUtil;
     private final CustomUserDetailsService userDetailsService;
-    private final RedisTemplate<String, String> redisTemplate;
-
-    @Value("${app.jwt.redis-prefix}")
-    private String blacklistPrefix;
+    private final TokenRevocations revocations;
 
     @Override
     protected void doFilterInternal(HttpServletRequest request,
@@ -54,7 +49,7 @@ public class JwtAuthFilter extends OncePerRequestFilter {
 
         final boolean blacklisted;
         try {
-            blacklisted = Boolean.TRUE.equals(redisTemplate.hasKey(blacklistPrefix + token));
+            blacklisted = revocations.contains(token);
         } catch (DataAccessException ex) {
             response.sendError(HttpServletResponse.SC_SERVICE_UNAVAILABLE);
             return;

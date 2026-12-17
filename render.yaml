@@ -2,7 +2,9 @@ services:
   - type: web
     name: daymark-taskflow
     runtime: docker
+    branch: codex/free-deployment
     plan: free
+    region: singapore
     rootDir: task-manager
     healthCheckPath: /
     envVars:
@@ -18,11 +20,5 @@ services:
         sync: false
       - key: TASK_DB_PASSWORD
         sync: false
-      - key: TASK_REDIS_HOST
-        sync: false
-      - key: TASK_REDIS_PORT
-        sync: false
-      - key: TASK_REDIS_PASSWORD
-        sync: false
-      - key: TASK_REDIS_TLS
-        value: "true"
+      - key: TASK_JWT_REVOCATIONS
+        value: postgres

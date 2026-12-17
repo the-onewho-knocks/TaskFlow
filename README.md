@@ -278,6 +278,7 @@ Open [Daymark](http://localhost:8080) or the [Swagger API UI](http://localhost:8
 | `TASK_REDIS_PASSWORD` | Empty |
 | `TASK_REDIS_TLS` | `false` |
 | `TASK_JWT_SECRET` | A random signing key generated on startup. Set a base64-encoded key of at least 32 bytes to keep sessions valid across restarts. |
+| `TASK_JWT_REVOCATIONS` | `redis`. Set to `postgres` to store sign-out revocations in PostgreSQL. |
 | `TASK_FRONTEND_ORIGIN` | Empty. Set to the exact HTTPS origin of a separately hosted frontend. |
 
 For a frontend-only preview, run this from the repository root with Python 3 and open [the demo](http://localhost:4173).
@@ -288,10 +289,10 @@ python -m http.server 4173 --bind 127.0.0.1 --directory task-manager/src/main/re
 
 ## Deploy on free plans
 
-1. Create a Neon Free PostgreSQL database and an Upstash Free Redis database. Use the Redis TCP endpoint with TLS. [Neon Free plan](https://neon.com/docs/introduction/plans) · [Upstash Free plan](https://upstash.com/pricing/redis)
-2. Connect this repository to Render as a Blueprint and select the branch containing `render.yaml`. The Blueprint creates a Free Docker web service and generates the JWT signing key. Supply the database username and password separately from the JDBC URL, which has the form `jdbc:postgresql://<host>/<database>?sslmode=require`. Enter the Redis hostname, port, and password in Render. [Render Blueprints](https://render.com/docs/infrastructure-as-code)
+1. Create a Neon Free PostgreSQL database. The deployed application uses this database for tasks, accounts, and sign-out revocations. [Neon Free plan](https://neon.com/docs/introduction/plans)
+2. Connect this repository to Render as a Blueprint and select the branch containing `render.yaml`. The Blueprint creates a Free Docker web service and generates the JWT signing key. Supply the database username and password separately from the JDBC URL, which has the form `jdbc:postgresql://<host>/<database>?sslmode=require`. [Render Blueprints](https://render.com/docs/infrastructure-as-code)
 3. In GitHub, choose **Settings → Pages → GitHub Actions**. Add a repository Actions variable named `DAYMARK_API_ORIGIN` with the deployed Render HTTPS origin. Run **Deploy Daymark frontend** from the Actions tab. [GitHub Pages setup](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
 
-The Blueprint allows requests from `https://the-onewho-knocks.github.io`. If you publish under a different domain, update `TASK_FRONTEND_ORIGIN` to that exact origin. Keep PostgreSQL and Redis credentials in Render. The Pages artifact contains the frontend and the public API origin.
+The Blueprint allows requests from `https://the-onewho-knocks.github.io`. If you publish under a different domain, update `TASK_FRONTEND_ORIGIN` to that exact origin. Keep PostgreSQL credentials in Render. The Pages artifact contains the frontend and the public API origin.
 
 The Render Free service can take about a minute to wake after inactivity. Signed-in users share the task board, and practice progress is private to each account. [Render Free limits](https://render.com/docs/free)

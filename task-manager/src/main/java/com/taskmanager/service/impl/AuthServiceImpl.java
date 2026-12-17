@@ -5,15 +5,12 @@ import com.taskmanager.exception.ResourceNotFoundException;
 import com.taskmanager.model.User;
 import com.taskmanager.repository.UserRepository;
 import com.taskmanager.security.JwtUtil;
+import com.taskmanager.security.TokenRevocations;
 import com.taskmanager.service.AuthService;
 import lombok.RequiredArgsConstructor;
-import org.springframework.beans.factory.annotation.Value;
-import org.springframework.data.redis.core.RedisTemplate;
 import org.springframework.security.authentication.*;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
-
-import java.util.concurrent.TimeUnit;
 
 @Service
 @RequiredArgsConstructor
@@ -23,10 +20,7 @@ public class AuthServiceImpl implements AuthService {
     private final PasswordEncoder passwordEncoder;
     private final JwtUtil jwtUtil;
     private final AuthenticationManager authenticationManager;
-    private final RedisTemplate<String, String> redisTemplate;
-
-    @Value("${app.jwt.redis-prefix}")
-    private String blacklistPrefix;
+    private final TokenRevocations revocations;
 
     @Override
     public AuthResponseDTO register(RegisterRequestDTO requestDTO) {
@@ -83,12 +77,10 @@ public class AuthServiceImpl implements AuthService {
 
     @Override
     public void logout(String token) {
-        // Store token in Redis blacklist until it expires
-        redisTemplate.opsForValue().set(
-                blacklistPrefix + token,
-                "true",
-                jwtUtil.getExpiration(),
-                TimeUnit.MILLISECONDS
-        );
+        try {
+            revocations.add(token, jwtUtil.extractExpiration(token));
+        } catch (io.jsonwebtoken.ExpiredJwtException ignored) {
+            // The token expired after the request passed authentication.
+        }
     }
 }
