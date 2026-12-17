@@ -53,6 +53,14 @@ public class TaskController {
         return ResponseEntity.ok(taskService.updateTask(id, requestDTO));
     }
 
+    @PatchMapping("/{id}/status")
+    @Operation(summary = "Move a task from its current status")
+    public ResponseEntity<TaskResponseDTO> updateTaskStatus(
+            @PathVariable Long id,
+            @Valid @RequestBody TaskStatusUpdateDTO request) {
+        return ResponseEntity.ok(taskService.updateTaskStatus(id, request.previousStatus(), request.status()));
+    }
+
     @DeleteMapping("/{id}")
     @Operation(summary = "Delete a task")
     public ResponseEntity<Void> deleteTask(@PathVariable Long id) {

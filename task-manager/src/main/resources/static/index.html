@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f8fc">
+  <meta name="daymark-api-origin" content="">
+  <title>Daymark · Task workspace</title>
+  <script src="assets/theme.js"></script>
+  <link rel="stylesheet" href="assets/styles.css">
+  <link rel="stylesheet" href="assets/practice.css">
+  <script type="module" src="assets/app.js"></script>
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar" aria-label="Workspace sidebar">
+      <a href="./" class="brand" aria-label="Daymark home">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span>daymark<span class="brand-period">.</span><small>TASK WORKSPACE</small></span>
+      </a>
+
+      <div class="sidebar-content">
+        <p class="sidebar-label">WORKSPACE</p>
+        <nav class="navigation" aria-label="Task status">
+          <button type="button" data-filter="all" class="nav-item active"><span data-icon="grid"></span>Overview<span class="nav-count" data-count="all">0</span></button>
+          <button type="button" data-filter="TODO" class="nav-item"><span data-icon="circle"></span>To do<span class="nav-count" data-count="TODO">0</span></button>
+          <button type="button" data-filter="IN_PROGRESS" class="nav-item"><span data-icon="clock"></span>In progress<span class="nav-count" data-count="IN_PROGRESS">0</span></button>
+          <button type="button" data-filter="DONE" class="nav-item"><span data-icon="checkCircle"></span>Completed<span class="nav-count" data-count="DONE">0</span></button>
+        </nav>
+        <nav class="practice-nav" aria-label="Learning">
+          <a href="#practice" id="practice-link" class="nav-item"><span data-icon="code"></span>Practice</a>
+        </nav>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="workspace-account">
+          <span class="avatar" id="avatar" aria-hidden="true">D</span>
+          <div><strong id="account-name">Demo workspace</strong><small id="account-detail">Saved in this browser</small></div>
+        </div>
+        <div class="sidebar-actions">
+          <button type="button" class="account-button" id="account-action"><span data-icon="logIn"></span><span>Sign in</span></button>
+          <button type="button" class="theme-button" id="theme-toggle" aria-label="Dark mode" aria-pressed="false" title="Switch to dark mode">
+            <span class="theme-moon" data-icon="moon"></span>
+            <span class="theme-sun" data-icon="sun"></span>
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <div class="main-shell">
+      <header class="topbar">
+        <div class="breadcrumb"><span data-icon="panel" aria-hidden="true"></span><span>Workspace</span><span class="separator">/</span><strong id="breadcrumb-view">Overview</strong></div>
+        <time id="today" class="today"><span data-icon="calendar" aria-hidden="true"></span><span></span></time>
+      </header>
+
+      <main class="workspace" id="task-workspace">
+        <div class="page-heading">
+          <div><h1 id="page-title">Overview</h1><p id="page-description">A clear view of everything on your plate.</p></div>
+          <button type="button" class="button primary" data-new-task><span data-icon="plus"></span>New task</button>
+        </div>
+
+        <section class="hero" aria-labelledby="hero-title">
+          <div class="hero-copy">
+            <div class="hero-label"><span data-icon="spark"></span> TASK STATUS</div>
+            <h2 id="hero-title">Workspace<br>progress.</h2>
+            <p id="hero-detail">Add a task to start tracking progress.</p>
+          </div>
+          <div class="hero-art" aria-hidden="true">
+            <span class="orbit orbit-one"></span><span class="orbit orbit-two"></span><span class="orbit orbit-three"></span>
+            <span class="art-star star-one">✦</span><span class="art-star star-two">✦</span><span class="art-star star-three">✧</span>
+            <span class="art-dot dot-one"></span><span class="art-dot dot-two"></span><span class="art-dot dot-three"></span>
+            <div class="art-card art-card-back"></div>
+            <div class="art-card art-card-front"><span class="art-check">✓</span><span class="art-line"></span><span class="art-line second"></span><span class="art-line third"></span></div>
+          </div>
+          <div class="hero-progress" id="hero-progress" role="img" aria-label="0% of tasks complete">
+            <div class="progress-ring"><span id="progress-percent">0%</span></div>
+            <span id="progress-label">0 of 0 complete</span>
+          </div>
+        </section>
+
+        <section class="stats" aria-label="Task totals">
+          <button type="button" class="stat-card" data-filter="all"><span class="stat-icon violet" data-icon="grid"></span><span><span class="stat-label">Total tasks</span><strong data-count="all">0</strong></span></button>
+          <button type="button" class="stat-card" data-filter="TODO"><span class="stat-icon gray" data-icon="circle"></span><span><span class="stat-label">To do</span><strong data-count="TODO">0</strong></span></button>
+          <button type="button" class="stat-card" data-filter="IN_PROGRESS"><span class="stat-icon amber" data-icon="clock"></span><span><span class="stat-label">In progress</span><strong data-count="IN_PROGRESS">0</strong></span></button>
+          <button type="button" class="stat-card" data-filter="DONE"><span class="stat-icon mint" data-icon="checkCircle"></span><span><span class="stat-label">Completed</span><strong data-count="DONE">0</strong></span></button>
+        </section>
+
+        <section class="tasks" aria-labelledby="tasks-heading">
+          <div class="section-heading">
+            <h2 id="tasks-heading">Tasks <span id="visible-count">0</span></h2>
+            <div class="task-controls">
+              <label class="search"><span data-icon="search" aria-hidden="true"></span><input type="search" id="search" placeholder="Search tasks…" aria-label="Search tasks"></label>
+              <div class="view-switch" role="group" aria-label="Task layout">
+                <button type="button" data-view="list" title="List view" aria-label="List view" aria-pressed="true"><span data-icon="list"></span></button>
+                <button type="button" data-view="board" title="Board view" aria-label="Board view" aria-pressed="false"><span data-icon="board"></span></button>
+              </div>
+            </div>
+          </div>
+          <div class="load-error" id="load-error" hidden><span></span><button type="button" class="button secondary" id="retry">Retry</button></div>
+          <div id="task-content"></div>
+        </section>
+        <footer class="workspace-footer"><span class="footer-dot"></span><span id="workspace-mode">Demo mode · changes stay in this browser</span></footer>
+      </main>
+
+      <main class="workspace practice-page" id="practice-workspace" aria-labelledby="practice-title" hidden>
+        <div class="page-heading">
+          <div><h1 id="practice-title">Practice</h1><p>Work through coding and maths problems by pattern.</p></div>
+          <a href="#practice-problems" class="button primary" id="practice-jump">Browse problems <span data-icon="down"></span></a>
+        </div>
+
+        <div class="practice-overview">
+          <section class="practice-activity" aria-labelledby="activity-title">
+            <div class="activity-header">
+              <div><h2 id="activity-title">Solve activity</h2><p id="activity-summary">Solved problems over the past year</p></div>
+              <span class="practice-chart-icon" data-icon="activity" aria-hidden="true"></span>
+            </div>
+            <div class="activity-scroll" id="activity-scroll">
+              <div class="activity-grid" id="activity-grid" role="group" aria-label="Daily practice activity. Use arrow keys to move between days."></div>
+            </div>
+            <div class="activity-footer">
+              <p id="activity-day" aria-live="polite"></p>
+              <div class="activity-legend" aria-label="Less to more activity">
+                <span>Less</span><i data-level="0"></i><i data-level="1"></i><i data-level="2"></i><i data-level="3"></i><i data-level="4"></i><span>More</span>
+              </div>
+            </div>
+          </section>
+          <section class="practice-metrics" aria-labelledby="practice-progress-title">
+            <h2 id="practice-progress-title">Your progress</h2>
+            <p class="practice-solved" id="practice-solved">0 <span>solved</span></p>
+            <progress id="practice-meter" max="1" value="0" aria-label="Catalogue progress"></progress>
+            <p id="practice-total"></p>
+            <div class="practice-stats">
+              <div><strong id="practice-streak">0</strong><span>day streak</span></div>
+              <div><strong id="practice-active">0</strong><span>active days</span></div>
+            </div>
+          </section>
+        </div>
+
+        <section class="practice-problems" id="practice-problems" aria-labelledby="practice-list-title">
+          <div class="section-heading practice-list-heading">
+            <h2 id="practice-list-title">Problem lists <span id="practice-visible">0</span></h2>
+            <label class="search practice-search"><span data-icon="search"></span><input type="search" id="practice-search" placeholder="Search problems…" aria-label="Search practice problems"></label>
+          </div>
+          <div class="practice-controls">
+            <div class="practice-sources" role="group" aria-label="Problem source">
+              <button type="button" data-source="all" aria-pressed="true">All sources</button>
+              <button type="button" data-source="leetcode" aria-pressed="false">LeetCode</button>
+              <button type="button" data-source="codeforces" aria-pressed="false">Codeforces</button>
+              <button type="button" data-source="euler" aria-pressed="false">Project Euler</button>
+            </div>
+            <div class="practice-filters">
+              <select id="practice-pattern" aria-label="Problem pattern"><option value="">All patterns</option></select>
+              <select id="practice-filter" aria-label="Completion status">
+                <option value="all">All progress</option><option value="todo">To do</option><option value="solved">Solved</option>
+              </select>
+            </div>
+          </div>
+          <div class="load-error" id="practice-error" hidden><span role="alert"></span><button type="button" class="button secondary" id="practice-retry">Retry</button></div>
+          <div id="practice-results"></div>
+        </section>
+        <footer class="workspace-footer"><span class="footer-dot"></span><span id="practice-mode"></span></footer>
+      </main>
+    </div>
+  </div>
+
+  <dialog id="task-dialog">
+    <form id="task-form">
+      <div class="dialog-heading"><h2 id="task-dialog-title">New task</h2><button type="button" class="icon-button" data-close aria-label="Close"><span data-icon="close"></span></button></div>
+      <label>Title<input name="title" maxlength="255" required placeholder="What needs to get done?"></label>
+      <label>Description <span class="optional">Optional</span><textarea name="description" maxlength="1000" rows="4" placeholder="Add a little context…"></textarea></label>
+      <label>Status<select name="status"><option value="TODO">To do</option><option value="IN_PROGRESS">In progress</option><option value="DONE">Completed</option></select></label>
+      <p class="form-error" role="alert"></p>
+      <div class="dialog-actions"><button type="button" class="button secondary" data-close>Cancel</button><button type="submit" class="button primary">Create task</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="delete-dialog">
+    <form id="delete-form">
+      <div class="dialog-heading"><h2>Delete task?</h2><button type="button" class="icon-button" data-close aria-label="Close"><span data-icon="close"></span></button></div>
+      <p id="delete-description"></p>
+      <p class="form-error" role="alert"></p>
+      <div class="dialog-actions"><button type="button" class="button secondary" data-close>Cancel</button><button type="submit" class="button danger">Delete task</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="auth-dialog">
+    <form id="auth-form">
+      <div class="dialog-heading"><h2 id="auth-title">Sign in to Daymark</h2><button type="button" class="icon-button" data-close aria-label="Close"><span data-icon="close"></span></button></div>
+      <label>Username<input name="username" autocomplete="username" required></label>
+      <label id="email-field" hidden>Email<input name="email" type="email" maxlength="255" autocomplete="email"></label>
+      <label>Password<input name="password" type="password" autocomplete="current-password" required></label>
+      <p class="form-error" role="alert"></p>
+      <div class="dialog-actions auth-actions"><button type="button" class="text-button" id="auth-switch">Create an account</button><button type="submit" class="button primary">Sign in</button></div>
+    </form>
+  </dialog>
+
+  <div id="toast-status" class="visually-hidden" role="status"></div>
+  <div id="toast" class="toast" hidden>
+    <span id="toast-message" aria-hidden="true"></span>
+    <button type="button" id="toast-undo" hidden>Undo</button>
+  </div>
+</body>
+</html>

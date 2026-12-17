@@ -7,6 +7,7 @@ import com.taskmanager.repository.UserRepository;
 import com.taskmanager.security.JwtUtil;
 import com.taskmanager.service.AuthService;
 import lombok.RequiredArgsConstructor;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.data.redis.core.RedisTemplate;
 import org.springframework.security.authentication.*;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -23,6 +24,9 @@ public class AuthServiceImpl implements AuthService {
     private final JwtUtil jwtUtil;
     private final AuthenticationManager authenticationManager;
     private final RedisTemplate<String, String> redisTemplate;
+
+    @Value("${app.jwt.redis-prefix}")
+    private String blacklistPrefix;
 
     @Override
     public AuthResponseDTO register(RegisterRequestDTO requestDTO) {
@@ -81,7 +85,7 @@ public class AuthServiceImpl implements AuthService {
     public void logout(String token) {
         // Store token in Redis blacklist until it expires
         redisTemplate.opsForValue().set(
-                "blacklist:" + token,
+                blacklistPrefix + token,
                 "true",
                 jwtUtil.getExpiration(),
                 TimeUnit.MILLISECONDS

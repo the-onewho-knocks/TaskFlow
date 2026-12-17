@@ -1,0 +1,28 @@
+services:
+  - type: web
+    name: daymark-taskflow
+    runtime: docker
+    plan: free
+    rootDir: task-manager
+    healthCheckPath: /
+    envVars:
+      - key: JAVA_TOOL_OPTIONS
+        value: "-XX:MaxRAMPercentage=55.0 -XX:ActiveProcessorCount=2"
+      - key: TASK_FRONTEND_ORIGIN
+        value: https://the-onewho-knocks.github.io
+      - key: TASK_JWT_SECRET
+        generateValue: true
+      - key: TASK_DB_URL
+        sync: false
+      - key: TASK_DB_USER
+        sync: false
+      - key: TASK_DB_PASSWORD
+        sync: false
+      - key: TASK_REDIS_HOST
+        sync: false
+      - key: TASK_REDIS_PORT
+        sync: false
+      - key: TASK_REDIS_PASSWORD
+        sync: false
+      - key: TASK_REDIS_TLS
+        value: "true"

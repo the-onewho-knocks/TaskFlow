@@ -246,3 +246,52 @@ The test suite uses `spring-boot-starter-test` and `spring-security-test`. A con
 ## License
 
 This project is released under the [MIT License](LICENSE).
+
+## Daymark web app
+
+Daymark is a Spring Boot task workspace with a list, a status board, search, and task editing. The welcome page opens in demo mode with sample tasks saved in your browser. Sign in or create an account to work with the server’s shared task list.
+
+In board view, drag a card by its grip or use its **Move to** menu to change its status. Select **Undo** in the confirmation to restore its previous status.
+
+Open **Practice** for 54 problems grouped by coding and maths patterns. Each title opens the original problem. Check a problem after solving it to record one completion on your 365-day activity graph. Sign in to keep practice progress in your account. Demo progress stays in your browser. [LeetCode](https://leetcode.com/studyplan/leetcode-75/) · [Codeforces](https://codeforces.com/problemset) · [Project Euler](https://projecteuler.net/archives)
+
+## Run the application
+
+Start PostgreSQL and Redis, then create a PostgreSQL database named `taskdb`. From the repository root, run the following with a Java 17 JDK and Maven installed.
+
+```powershell
+cd task-manager
+$env:TASK_DB_USER = "postgres"
+$env:TASK_DB_PASSWORD = "<your PostgreSQL password>"
+mvn spring-boot:run
+```
+
+Open [Daymark](http://localhost:8080) or the [Swagger API UI](http://localhost:8080/swagger-ui.html). From the same directory, run `mvn test` to verify that Spring starts with the configured database.
+
+| Variable | Default |
+| --- | --- |
+| `TASK_DB_URL` | `jdbc:postgresql://localhost:5432/taskdb` |
+| `TASK_DB_USER` | `postgres` |
+| `TASK_DB_PASSWORD` | Empty |
+| `TASK_REDIS_HOST` | `localhost` |
+| `TASK_REDIS_PORT` | `6379` |
+| `TASK_REDIS_PASSWORD` | Empty |
+| `TASK_REDIS_TLS` | `false` |
+| `TASK_JWT_SECRET` | A random signing key generated on startup. Set a base64-encoded key of at least 32 bytes to keep sessions valid across restarts. |
+| `TASK_FRONTEND_ORIGIN` | Empty. Set to the exact HTTPS origin of a separately hosted frontend. |
+
+For a frontend-only preview, run this from the repository root with Python 3 and open [the demo](http://localhost:4173).
+
+```powershell
+python -m http.server 4173 --bind 127.0.0.1 --directory task-manager/src/main/resources/static
+```
+
+## Deploy on free plans
+
+1. Create a Neon Free PostgreSQL database and an Upstash Free Redis database. Use the Redis TCP endpoint with TLS. [Neon Free plan](https://neon.com/docs/introduction/plans) · [Upstash Free plan](https://upstash.com/pricing/redis)
+2. Connect this repository to Render as a Blueprint and select the branch containing `render.yaml`. The Blueprint creates a Free Docker web service and generates the JWT signing key. Supply the database username and password separately from the JDBC URL, which has the form `jdbc:postgresql://<host>/<database>?sslmode=require`. Enter the Redis hostname, port, and password in Render. [Render Blueprints](https://render.com/docs/infrastructure-as-code)
+3. In GitHub, choose **Settings → Pages → GitHub Actions**. Add a repository Actions variable named `DAYMARK_API_ORIGIN` with the deployed Render HTTPS origin. Run **Deploy Daymark frontend** from the Actions tab. [GitHub Pages setup](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
+
+The Blueprint allows requests from `https://the-onewho-knocks.github.io`. If you publish under a different domain, update `TASK_FRONTEND_ORIGIN` to that exact origin. Keep PostgreSQL and Redis credentials in Render. The Pages artifact contains the frontend and the public API origin.
+
+The Render Free service can take about a minute to wake after inactivity. Signed-in users share the task board, and practice progress is private to each account. [Render Free limits](https://render.com/docs/free)

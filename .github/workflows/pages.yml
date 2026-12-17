@@ -1,0 +1,59 @@
+name: Deploy Daymark frontend
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "task-manager/src/main/resources/static/**"
+      - ".github/workflows/pages.yml"
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/configure-pages@v5
+      - name: Configure the public API origin
+        env:
+          DAYMARK_API_ORIGIN: ${{ vars.DAYMARK_API_ORIGIN }}
+        run: |
+          python3 - <<'PY'
+          import html
+          import os
+          import shutil
+          from pathlib import Path
+          from urllib.parse import urlsplit
+
+          origin = os.environ["DAYMARK_API_ORIGIN"].strip().rstrip("/")
+          url = urlsplit(origin)
+          if url.scheme != "https" or not url.hostname or url.username or url.password or url.path or url.query or url.fragment:
+              raise SystemExit("Set DAYMARK_API_ORIGIN to the backend's HTTPS origin.")
+
+          site = Path("_site")
+          shutil.copytree("task-manager/src/main/resources/static", site)
+          index = site / "index.html"
+          marker = '<meta name="daymark-api-origin" content="">'
+          page = index.read_text(encoding="utf-8")
+          if page.count(marker) != 1:
+              raise SystemExit("The frontend API origin marker must appear once.")
+          tag = '<meta name="daymark-api-origin" content="' + html.escape(origin, quote=True) + '">'
+          index.write_text(page.replace(marker, tag), encoding="utf-8")
+          PY
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+      - uses: actions/deploy-pages@v4
+        id: deployment

@@ -37,6 +37,8 @@ public class AuthController {
             @RequestHeader("Authorization") String authHeader) {
         String token = authHeader.substring(7);
         authService.logout(token);
-        return ResponseEntity.ok("Logged out successfully");
+        return ResponseEntity.ok()
+                .contentType(MediaType.TEXT_PLAIN)
+                .body("Logged out successfully");
     }
 }
