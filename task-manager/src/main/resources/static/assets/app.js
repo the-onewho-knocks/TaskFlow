@@ -1,4 +1,6 @@
 import { createPracticeView } from './practice.js';
+import { apiRequest } from './api.js';
+import { readStorage, sessionKey, writeStorage } from './storage.js';
 
 const icons = {
   grid: '<rect x="3" y="3" width="7" height="7" rx="1.4"/><rect x="14" y="3" width="7" height="7" rx="1.4"/><rect x="3" y="14" width="7" height="7" rx="1.4"/><rect x="14" y="14" width="7" height="7" rx="1.4"/>',
@@ -34,20 +36,16 @@ const descriptions = {
   DONE: 'Everything you’ve already finished.'
 };
 const workspaceKey = 'daymark-demo-v1';
-const sessionKey = 'daymark-session-v1';
 const dateFormat = new Intl.DateTimeFormat(undefined, { month: 'short', day: 'numeric' });
 const $ = (selector, root = document) => root.querySelector(selector);
 const $$ = (selector, root = document) => Array.from(root.querySelectorAll(selector));
 const taskDialog = $('#task-dialog');
 const deleteDialog = $('#delete-dialog');
-const authDialog = $('#auth-dialog');
 const taskForm = $('#task-form');
 const deleteForm = $('#delete-form');
-const authForm = $('#auth-form');
 const search = $('#search');
 const taskContent = $('#task-content');
 const accountAction = $('#account-action');
-const apiOrigin = $('meta[name="daymark-api-origin"]').content;
 const toast = $('#toast');
 const undoButton = $('#toast-undo');
 const pendingMoves = new Set();
@@ -61,7 +59,6 @@ let loading = false;
 let loadError = '';
 let taskBeingEdited = null;
 let taskBeingDeleted = null;
-let registering = false;
 let revision = 0;
 let toastTimer;
 let undoMove;
@@ -82,24 +79,6 @@ function renderRoute() {
   }
   document.title = showingPractice ? 'Practice · Daymark' : 'Daymark · Task workspace';
   return showingPractice;
-}
-
-function readStorage(storage, key) {
-  try {
-    return JSON.parse(storage.getItem(key));
-  } catch {
-    return null;
-  }
-}
-
-function writeStorage(storage, key, value) {
-  try {
-    if (value === null) storage.removeItem(key);
-    else storage.setItem(key, JSON.stringify(value));
-    return true;
-  } catch {
-    return false;
-  }
 }
 
 function sampleTasks() {
@@ -142,33 +121,15 @@ function iconButton(icon, label, className, onClick) {
 }
 
 async function request(path, { method = 'GET', body, token = session?.token } = {}) {
-  const headers = { Accept: 'application/json, text/plain' };
-  if (token) headers.Authorization = 'Bearer ' + token;
-  if (body) headers['Content-Type'] = 'application/json';
-
-  let response;
   try {
-    response = await fetch(apiOrigin + path, { method, headers, body: body && JSON.stringify(body) });
-  } catch {
-    throw new Error(apiOrigin
-      ? 'Couldn’t reach Daymark. The free server may be waking up. Try again in a minute.'
-      : 'Couldn’t reach Daymark. Check that the server is running and try again.');
-  }
-  const isJson = response.headers.get('content-type')?.includes('application/json');
-  const payload = isJson ? await response.json() : null;
-  if (!response.ok) {
-    if (response.status === 401 && token && session?.token === token) {
+    return await apiRequest(path, { method, body, token });
+  } catch (error) {
+    if (error.status === 401 && token && session?.token === token) {
       showDemo();
       notify('Your session expired. Sign in again to access server tasks.');
     }
-    const message = payload?.errors?.join(' · ') || payload?.message;
-    const error = new Error(message || (response.status === 503
-      ? 'Daymark’s session service is unavailable. Try again shortly.'
-      : 'Something went wrong. Try again.'));
-    error.status = response.status;
     throw error;
   }
-  return payload;
 }
 
 async function loadTasks() {
@@ -589,21 +550,6 @@ function openDelete(task) {
   $('.secondary', deleteForm).focus();
 }
 
-function configureAuth() {
-  const { email, password, username } = authForm.elements;
-  $('#auth-title').textContent = registering ? 'Create a Daymark account' : 'Sign in to Daymark';
-  $('#auth-switch').textContent = registering ? 'Back to sign in' : 'Create an account';
-  $('[type="submit"]', authForm).textContent = registering ? 'Create account' : 'Sign in';
-  $('#email-field').hidden = !registering;
-  email.required = registering;
-  username.minLength = registering ? 3 : 0;
-  if (registering) username.maxLength = 50;
-  else username.removeAttribute('maxlength');
-  password.minLength = registering ? 6 : 0;
-  password.autocomplete = registering ? 'new-password' : 'current-password';
-  $('.form-error', authForm).textContent = '';
-}
-
 function bindDialog(form, submit) {
   const dialog = form.closest('dialog');
   const button = $('[type="submit"]', form);
@@ -646,23 +592,6 @@ bindDialog(deleteForm, async () => {
   notify('Task deleted.');
 });
 
-bindDialog(authForm, async () => {
-  const values = Object.fromEntries(new FormData(authForm));
-  values.username = values.username.trim();
-  if (!values.username) throw new Error('Enter your username.');
-  if (!registering) delete values.email;
-  const data = await request('/api/auth/' + (registering ? 'register' : 'login'), {
-    method: 'POST', body: values, token: null
-  });
-  if (!data?.token || !data.username) throw new Error('Couldn’t sign in. Check that the Daymark server is running.');
-  session = data;
-  writeStorage(sessionStorage, sessionKey, session);
-  tasks = [];
-  resetFilters();
-  notify('Signed in as ' + session.username + '.');
-  void loadTasks();
-});
-
 for (const icon of $$('[data-icon]')) drawIcon(icon, icon.dataset.icon);
 for (const item of $$('[data-filter]')) item.addEventListener('click', () => {
   if (location.hash === '#practice') location.hash = 'tasks';
@@ -678,17 +607,9 @@ for (const button of $$('[data-new-task]')) button.addEventListener('click', () 
 for (const button of $$('[data-close]')) button.addEventListener('click', () => button.closest('dialog').close());
 search.addEventListener('input', render);
 $('#retry').addEventListener('click', loadTasks);
-$('#auth-switch').addEventListener('click', () => {
-  registering = !registering;
-  configureAuth();
-});
 accountAction.addEventListener('click', async () => {
   if (!session) {
-    authForm.reset();
-    registering = false;
-    configureAuth();
-    authDialog.showModal();
-    authForm.elements.username.focus();
+    location.assign('login.html' + (location.hash === '#practice' ? '?next=practice' : ''));
     return;
   }
   accountAction.disabled = true;

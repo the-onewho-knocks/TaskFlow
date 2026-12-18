@@ -44,13 +44,14 @@ jobs:
 
           site = Path("_site")
           shutil.copytree("task-manager/src/main/resources/static", site)
-          index = site / "index.html"
           marker = '<meta name="daymark-api-origin" content="">'
-          page = index.read_text(encoding="utf-8")
-          if page.count(marker) != 1:
-              raise SystemExit("The frontend API origin marker must appear once.")
           tag = '<meta name="daymark-api-origin" content="' + html.escape(origin, quote=True) + '">'
-          index.write_text(page.replace(marker, tag), encoding="utf-8")
+          for filename in ("index.html", "login.html", "signup.html"):
+              path = site / filename
+              page = path.read_text(encoding="utf-8")
+              if page.count(marker) != 1:
+                  raise SystemExit(f"The frontend API origin marker must appear once in {filename}.")
+              path.write_text(page.replace(marker, tag), encoding="utf-8")
           PY
       - uses: actions/upload-pages-artifact@v4
         with:

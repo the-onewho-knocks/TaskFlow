@@ -154,11 +154,12 @@ h1 { font-size: clamp(31px, 3vw, 43px); letter-spacing: -.062em; font-weight: 79
 .stat-card { display: flex; align-items: center; gap: 12px; text-align: left; padding: 13px 14px; min-height: 77px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); color: var(--text); box-shadow: 0 2px 3px #28204404; }
 .stat-card:hover { border-color: var(--accent-border); background: var(--surface-hover); }
 .stat-card > span:last-child { display: grid; gap: 2px; }
-.stat-icon { width: 37px; height: 37px; border-radius: 10px; }
-.stat-icon.violet { background: var(--lavender); color: var(--purple-dark); }
-.stat-icon.gray { background: var(--surface-raised); color: var(--muted); }
-.stat-icon.amber { background: var(--warning-bg); color: var(--warning); }
-.stat-icon.mint { background: var(--positive-bg); color: var(--positive); }
+.stat-icon { width: 37px; height: 37px; border-radius: 10px; flex: none; display: grid; place-items: center; }
+.stat-icon img { width: 81%; height: 81%; object-fit: contain; }
+.stat-icon.violet { background: var(--lavender); }
+.stat-icon.gray { background: var(--surface-raised); }
+.stat-icon.amber { background: var(--warning-bg); }
+.stat-icon.mint { background: var(--positive-bg); }
 .stat-label { font-size: 12px; color: var(--muted); font-weight: 620; }
 .stat-card strong { font-size: 23px; font-weight: 780; letter-spacing: -.9px; line-height: 1; }
 
@@ -244,10 +245,8 @@ dialog textarea { resize: vertical; }
 dialog .optional { color: var(--muted); font-weight: 500; font-size: 11px; }
 dialog p { font-size: 13px; color: var(--muted); overflow-wrap: anywhere; }
 .dialog-actions { display: flex; justify-content: flex-end; align-items: center; gap: 9px; }
-.auth-actions { justify-content: space-between; }
 .form-error { color: var(--negative); }
 .form-error:empty { display: none; }
-.text-button { border: 0; background: transparent; padding: 5px 0; font-size: 12px; font-weight: 750; color: var(--purple-dark); text-decoration: underline; }
 .toast { z-index: 2; position: fixed; right: 18px; bottom: 18px; display: flex; align-items: center; gap: 15px; max-width: calc(100vw - 36px); border: 1px solid var(--line); background: #292343; color: #fff; padding: 11px 15px; font-size: 13px; border-radius: 9px; box-shadow: 0 5px 17px #21173135; }
 .toast button { border: 0; border-radius: 5px; background: #eee8ff; color: #452f9e; padding: 5px 9px; font-size: 12px; font-weight: 750; }
 .toast button:hover { background: #fff; }

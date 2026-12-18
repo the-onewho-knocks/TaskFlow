@@ -79,10 +79,10 @@
         </section>
 
         <section class="stats" aria-label="Task totals">
-          <button type="button" class="stat-card" data-filter="all"><span class="stat-icon violet" data-icon="grid"></span><span><span class="stat-label">Total tasks</span><strong data-count="all">0</strong></span></button>
-          <button type="button" class="stat-card" data-filter="TODO"><span class="stat-icon gray" data-icon="circle"></span><span><span class="stat-label">To do</span><strong data-count="TODO">0</strong></span></button>
-          <button type="button" class="stat-card" data-filter="IN_PROGRESS"><span class="stat-icon amber" data-icon="clock"></span><span><span class="stat-label">In progress</span><strong data-count="IN_PROGRESS">0</strong></span></button>
-          <button type="button" class="stat-card" data-filter="DONE"><span class="stat-icon mint" data-icon="checkCircle"></span><span><span class="stat-label">Completed</span><strong data-count="DONE">0</strong></span></button>
+          <button type="button" class="stat-card" data-filter="all"><span class="stat-icon violet"><img src="assets/status/total-tasks.png" alt="" width="30" height="30"></span><span><span class="stat-label">Total tasks</span><strong data-count="all">0</strong></span></button>
+          <button type="button" class="stat-card" data-filter="TODO"><span class="stat-icon gray"><img src="assets/status/to-do.png" alt="" width="30" height="30"></span><span><span class="stat-label">To do</span><strong data-count="TODO">0</strong></span></button>
+          <button type="button" class="stat-card" data-filter="IN_PROGRESS"><span class="stat-icon amber"><img src="assets/status/in-progress.png" alt="" width="30" height="30"></span><span><span class="stat-label">In progress</span><strong data-count="IN_PROGRESS">0</strong></span></button>
+          <button type="button" class="stat-card" data-filter="DONE"><span class="stat-icon mint"><img src="assets/status/completed.png" alt="" width="30" height="30"></span><span><span class="stat-label">Completed</span><strong data-count="DONE">0</strong></span></button>
         </section>
 
         <section class="tasks" aria-labelledby="tasks-heading">
@@ -180,17 +180,6 @@
       <p id="delete-description"></p>
       <p class="form-error" role="alert"></p>
       <div class="dialog-actions"><button type="button" class="button secondary" data-close>Cancel</button><button type="submit" class="button danger">Delete task</button></div>
-    </form>
-  </dialog>
-
-  <dialog id="auth-dialog">
-    <form id="auth-form">
-      <div class="dialog-heading"><h2 id="auth-title">Sign in to Daymark</h2><button type="button" class="icon-button" data-close aria-label="Close"><span data-icon="close"></span></button></div>
-      <label>Username<input name="username" autocomplete="username" required></label>
-      <label id="email-field" hidden>Email<input name="email" type="email" maxlength="255" autocomplete="email"></label>
-      <label>Password<input name="password" type="password" autocomplete="current-password" required></label>
-      <p class="form-error" role="alert"></p>
-      <div class="dialog-actions auth-actions"><button type="button" class="text-button" id="auth-switch">Create an account</button><button type="submit" class="button primary">Sign in</button></div>
     </form>
   </dialog>
 
